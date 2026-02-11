@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#5b5ce6" />
+    <meta name="description" content="Play a responsive, offline-ready Tic-Tac-Toe match." />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="icons/icon-192.svg" type="image/svg+xml" />
+    <title>Tic-Tac-Toe PWA</title>
+  </head>
+  <body>
+    <div class="app">
+      <header class="app__header">
+        <div>
+          <p class="app__eyebrow">PWA Multiplayer</p>
+          <h1>Tic-Tac-Toe</h1>
+          <p class="app__subtitle">Play locally, offline, and on any screen size.</p>
+        </div>
+        <div class="app__status" role="status" aria-live="polite">
+          <span id="status-text">Player X's turn</span>
+          <span class="status__badge" id="status-badge">X</span>
+        </div>
+      </header>
+
+      <main class="app__main">
+        <section class="board" aria-label="Tic-Tac-Toe board">
+          <div class="board__grid" id="board" role="grid">
+            <button class="cell" role="gridcell" data-index="0" aria-label="Row 1 column 1"></button>
+            <button class="cell" role="gridcell" data-index="1" aria-label="Row 1 column 2"></button>
+            <button class="cell" role="gridcell" data-index="2" aria-label="Row 1 column 3"></button>
+            <button class="cell" role="gridcell" data-index="3" aria-label="Row 2 column 1"></button>
+            <button class="cell" role="gridcell" data-index="4" aria-label="Row 2 column 2"></button>
+            <button class="cell" role="gridcell" data-index="5" aria-label="Row 2 column 3"></button>
+            <button class="cell" role="gridcell" data-index="6" aria-label="Row 3 column 1"></button>
+            <button class="cell" role="gridcell" data-index="7" aria-label="Row 3 column 2"></button>
+            <button class="cell" role="gridcell" data-index="8" aria-label="Row 3 column 3"></button>
+          </div>
+        </section>
+
+        <aside class="panel">
+          <div class="panel__card">
+            <h2>Scoreboard</h2>
+            <div class="scores">
+              <div class="score">
+                <span class="score__label">Player X</span>
+                <span class="score__value" id="score-x">0</span>
+              </div>
+              <div class="score">
+                <span class="score__label">Draws</span>
+                <span class="score__value" id="score-draw">0</span>
+              </div>
+              <div class="score">
+                <span class="score__label">Player O</span>
+                <span class="score__value" id="score-o">0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel__card">
+            <h2>Controls</h2>
+            <div class="controls">
+              <button class="btn btn--primary" id="reset-game" type="button">New Round</button>
+              <button class="btn btn--ghost" id="reset-score" type="button">Reset Scores</button>
+            </div>
+            <p class="panel__hint">
+              Tip: install the app to your homescreen for offline play.
+            </p>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="app__footer">
+        <p>Built as a Progressive Web App. No ads. No tracking.</p>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
